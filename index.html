@@ -4,110 +4,474 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edgars Liepa Portfolio</title>
+    
+    <!-- Google Fonts: Fira Code for headers, Inter for body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: #e0e0e0; 
+            background-color: #1a1a1a; 
+            margin: 0;
+            padding: 0;
+            line-height: 1.6; 
+        }
+
+        /* HEADERS */
+        h1, h2, h3, h4 {
+            font-family: 'Fira Code', monospace;
+            color: #ffffff;
+        }
+
+        /* LAYOUT CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAV */
+        header {
+            text-align: center;
+            padding: 40px 0 20px 0;
+        }
+
+        .tech-font {
+            font-family: 'Fira Code', monospace;
+            color: #00ff9d;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            background: #252525;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        /* ABOUT ME SECTION */
+        .about-me {
+            margin-bottom: 60px;
+        }
+
+        .about-me-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            background-color: #252525; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .text-section {
+            flex: 1;
+            padding: 40px;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .image-section {
+            flex: 1;
+            position: relative;
+            background: #1f1f1f;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: crosshair; /* Indicates interactivity */
+        }
+
+        /* Canvas Styling */
+        #bioNetworkCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* PORTFOLIO GRID SYSTEM */
+        .portfolio {
+            padding-bottom: 40px;
+        }
+
+        .portfolio h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            display: inline-block;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .column-title {
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #00ff9d;
+            font-size: 1.4rem;
+        }
+
+        .column-title i {
+            margin-right: 10px;
+        }
+
+        /* PORTFOLIO CARDS */
+        .portfolio-item {
+            background-color: #252525;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border-color: #555;
+        }
+
+        .portfolio-item h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .tech-date {
+            color: #888;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-list {
+            padding-left: 20px;
+        }
+
+        .tech-list li {
+            margin-bottom: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            color: #888;
+        }
+
+        .tech-link {
+            color: #00ff9d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .tech-link:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #00ff9d;
+        }
+
+        /* MOBILE ADJUSTMENTS */
+        @media (max-width: 850px) {
+            .about-me-container {
+                flex-direction: column;
+            }
+            
+            .image-section {
+                width: 100%;
+                height: 300px; 
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <!-- Main Container -->
+    <div class="container">
 
-<header>
-    <h1><span class="tech-font">&lt;Edgars Liepa /&gt;</span></h1>
-</header>
+        <header>
+            <h1><span class="tech-font">&lt;Edgars Liepa /&gt;</span></h1>
+        </header>
 
-<nav>
-    <a href="#about-me" class="nav-link"><i class="fas fa-home"></i> Home</a>
-    <a href="#portfolio" class="nav-link"><i class="fas fa-code"></i> CV</a>
-    <a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> Blog</a>
-</nav>
+        <nav>
+            <a href="#about-me" class="nav-link"><i class="fas fa-home"></i> Home</a>
+            <a href="#portfolio" class="nav-link"><i class="fas fa-code"></i> CV</a>
+           <!--  <a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> Blog</a> -->
+        </nav>
 
-    <section id="about-me" class="about-me">
-            
-        <div class="about-me-container">
-            
-            <div class="text-section"> 
-
-            <div class="intro-section">
-                <p>
-                    <span class="tech-highlight">Hello, World!</span> I'm <strong>Edgars Liepa</strong>, a <span class="tech-highlight">software engineer</span> and <span class="tech-highlight">bioinformatician</span> based in <em>Riga, Latvia</em>. With a passion for <em>computer science</em>, I've spent the past <em>8</em> years honing my skills in <em>software development</em>, focusing on <em>realtime audio system development</em> and <em>bioinformatics data analysis</em>.
-                </p>
+        <section id="about-me" class="about-me">
+            <div class="about-me-container">
+                <div class="text-section"> 
+                    <h2>About Me</h2>
+                    <p>
+                        I am a PhD student in Bioinformatics at University Of Latvia and a Software Engineer with a professional background in Audio Engineering. 
+                    </p>
+                    <p>
+                        My work bridges the gap between high-performance computing in biology software engineering and digital signal processing.
+                    </p>
+                </div>
+                <!-- VISUALIZATION SECTION -->
+                <div class="image-section" id="canvas-wrapper">
+                    <canvas id="bioNetworkCanvas"></canvas>
+                </div>
             </div>
+        </section>
 
+        <section id="portfolio" class="portfolio">
+            <h2>Experience & Portfolio</h2>
+
+            <!-- The Grid Wrapper -->
+            <div class="portfolio-grid">
+
+                <!-- Column 1 -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-dna"></i> Bioinformatics & Software</h3>
+                    
+                    <div class="portfolio-item">
+                        <h3>High-Performance Computing Center RTU</h3>
+                        <p class="tech-date">2024-Current</p>
+                        <p><strong><em>Internship - Bioinformatics Engineer</em></strong></p> 
+                        <p>Enhancing bioinformatics software performance on high-performance computing clusters.</p> 
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>University of Latvia (IMCS)</h3>
+                        <p class="tech-date">2017-2022</p>
+                        <p><strong><em>Software Engineer</em></strong></p>
+                        <ul class="tech-list">
+                            <li>Automated testing solution development for audio and network protocol testing.</li>
+                            <li>Software module and TCP/UDP protocol development in C/C++ for realtime radio studio system R&D.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-music"></i> Audio Engineering</h3>
+                    
+                    <div class="portfolio-item">
+                        <h3>Stage Technician</h3>
+                        <p class="tech-date">Freelance / Contract</p>
+                        <p>Setting up stages and backline audio systems for concerts and performances.</p>
+                        <p>Projects include music festival "Progausis 2023" and award-winning theatre play "Malleus Maleficarum. Jaunais līgums".</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Musician & Producer</h3>
+                        <p class="tech-date">Creative Projects</p>
+                        <p>Playing guitar, synths, and percussion. Working with Reaper and Ableton Live for music recording and production.</p>
+                    </div>
+                </div>
+
+            </div> <!-- End .portfolio-grid -->
+        </section>
+
+        <footer>
+            <p>Contact me at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a></p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
             </div>
+        </footer>
 
-            <div class="image-section">
-                <picture>
-                    <source srcset="bioinf-large.webp" media="(min-width: 1200px)">
-                    <source srcset="bioinf-medium.webp" media="(min-width: 800px)">
-                    <img src="bioinf-small.webp" alt="Futuristic visualization of bioinformatics and software engineering concepts" class="bioinf-image" loading="lazy">
-                </picture>
-            </div>
+    </div> <!-- End .container -->
 
-        </div>
+    <!-- FIXED INTERACTIVE GRAPH SCRIPT -->
+    <script>
+        const canvas = document.getElementById('bioNetworkCanvas');
+        const ctx = canvas.getContext('2d');
+        const wrapper = document.getElementById('canvas-wrapper');
 
-        <div class="specialization-section">
-            <p>
-                I specialize in <span class="tech-highlight">&lt;bioinformatics /&gt;</span>, with a particular focus on <span class="tech-highlight">&lt;machine_learning /&gt;</span>. My professional journey has built a solid foundation in <em>computer science</em>, and I'm currently pursuing my <em>PhD in antimicrobial resistance at Latvian Biomedical Research and Study Center</em>.
-            </p>
-        </div>
+        let width, height;
+        let particles = [];
 
-        <div class="interests-section">
-        <p>When I'm not <span class="tech-highlight">&lt;coding /&gt;</span>, you can find me <em>immersed in music and audio production</em>, maintaining a balanced and creative mindset. I'm always eager to connect with like-minded individuals and explore opportunities to collaborate on projects that challenge me and push the boundaries of what I know.</p>
-        <p>Whether you're looking for someone to <span class="tech-highlight">&lt;build_software /&gt;</span>, <span class="tech-highlight">&lt;record_music /&gt;</span>, <span class="tech-highlight">&lt;setup_live_audio /&gt;</span>, or just want to say hi, feel free to reach out at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a> or connect with me on:
-        </p>
+        const config = {
+            particleCount: 60,
+            connectionDistance: 100,
+            mouseDistance: 120,
+            colorNode: '#00ff9d',
+            colorLine: 'rgba(0, 255, 157, 0.2)',
+            returnSpeed: 0.05,  // Strength of pull back to origin
+            friction: 0.90      // Friction to stop movement (lower = stops faster)
+        };
 
-        <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/edgars-liepa/" class="tech-link">linkedin.com/in/edgars-liepa/</a></p>
-        <p><i class="fab fa-twitter"></i> X: <a href="https://twitter.com/liepa_edgars" class="tech-link">@liepa_edgars</a></p>
-        <p><i class="fab fa-github"></i> Github: <a href="https://github.com/EdgarsLiepa" class="tech-link">github.com/EdgarsLiepa</a></p>
+        const mouse = { x: null, y: null };
+
+        function resize() {
+            width = wrapper.clientWidth;
+            height = wrapper.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resize);
         
-        </div>
+        wrapper.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
 
-        <div class="portfolio" id="portfolio">
+        wrapper.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
 
-        <h2 class="tech-font">&lt;Work_Experience /&gt;</h2>
+        class Particle {
+            constructor(x, y) {
+                this.originX = x;
+                this.originY = y;
+                this.x = x;
+                this.y = y;
+                this.vx = 0;
+                this.vy = 0;
+                this.size = Math.random() * 2 + 1;
+            }
 
-        <div class="portfolio-item">
-            <h3>Latvian Biomedical Research and Study Centre</h3>
-            <p class="tech-date">2022-Current</p>
-            <p><strong><em>Research assistant, bioinformatician, PhD student</em></strong></p> 
-            <ul class="tech-list">
-                <li>Developing and maintaining bioinformatics pipelines for data analysis on High Performance Computing systems</li>
-                <li>Contributing to the development of a monitoring system for antimicrobial resistance prediction</li>
-                <li>Next generation sequencing data analysis for metagenomes, 16s rRNA and bacterial isolates</li>
-            </ul>
-        </div>
-        <div class="portfolio-item">
-            <h3>High Performance Computing Center Riga Technical University</h3>
-            <p class="tech-date">2024-Current</p>
-            <p><strong><em>Internship - Bioinformatics Engineer</em></strong></p> 
-            <p>Enhancing bioinformatics software performance on high-performance computing clusters</p> 
-        </div>
-        <div class="portfolio-item">
-            <h3>University of Latvia Institute of Mathematics and Computer Science</h3>
-            <p class="tech-date">2017-2022</p>
-            <p><strong><em>Software Engineer</em></strong></p>
-            <ul class="tech-list">
-                <li>Automated testing solution development for audio and network protocol testing</li>
-                <li>Software module and TCP/UDP protocol development in C/C++ for realtime radio studio system R&D</li>
-            </ul>
-        </div>
-        <div class="portfolio-item">
-            <h3>Stage Technician</h3>
-            <p>Setting up stages and backline audio systems for concerts, performances, music festival "Progausis 2023" and award-winning theatre play "Malleus Maleficarum. Jaunais līgums"</p>
-        </div>
-        <div class="portfolio-item">
-            <h3>Musician at Home</h3>
-            <p>Playing guitar, synths, and percussion. Working with Reaper and Ableton Live for music recording and production</p>
-        </div>
-        </div>
+            update() {
+                // 1. Physics: Calculate distance from home (Spring effect)
+                const dxHome = this.originX - this.x;
+                const dyHome = this.originY - this.y;
+                
+                // Pull towards home
+                this.vx += dxHome * config.returnSpeed;
+                this.vy += dyHome * config.returnSpeed;
 
-    </section>
+                // 2. Physics: Mouse Interaction (Repulsion)
+                if (mouse.x != null) {
+                    const dxMouse = this.x - mouse.x;
+                    const dyMouse = this.y - mouse.y;
+                    const distanceMouse = Math.sqrt(dxMouse*dxMouse + dyMouse*dyMouse);
 
-<footer>
-    <p>Contact me at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a></p>
-</footer>
+                    if (distanceMouse < config.mouseDistance) {
+                        const force = (config.mouseDistance - distanceMouse) / config.mouseDistance;
+                        const angle = Math.atan2(dyMouse, dxMouse);
+                        
+                        // Push away stronger when closer
+                        const pushStrength = force * 2; 
+                        
+                        this.vx += Math.cos(angle) * pushStrength;
+                        this.vy += Math.sin(angle) * pushStrength;
+                    }
+                }
 
+                // 3. Apply Velocity
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // 4. Apply Friction (This ensures they stop!)
+                this.vx *= config.friction;
+                this.vy *= config.friction;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = config.colorNode;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            // Distribute particles randomly within the canvas
+            const count = width < 600 ? 30 : config.particleCount;
+            
+            for (let i = 0; i < count; i++) {
+                const x = Math.random() * width;
+                const y = Math.random() * height;
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Draw connections
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx*dx + dy*dy);
+
+                    if (distance < config.connectionDistance) {
+                        ctx.beginPath();
+                        // Opacity based on distance
+                        const opacity = 1 - (distance / config.connectionDistance);
+                        ctx.strokeStyle = `rgba(0, 255, 157, ${opacity * 0.4})`; 
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Start
+        resize();
+        animate();
+
+    </script>
 </body>
 </html>

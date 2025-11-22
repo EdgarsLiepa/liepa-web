@@ -1,83 +1,82 @@
+/* BASE STYLES */
 body {
-    font-family: Arial, sans-serif;
-    color: #f0f0f0; /* Lighter color for better readability */
-    background-color: #1a1a1a; /* Darker background for less contrast */
+    /* Changed to Inter for better readability on long text */
+    font-family: 'Inter', Arial, sans-serif;
+    color: #e0e0e0; 
+    background-color: #1a1a1a; 
     margin: 0;
     padding: 0;
-    margin-left: 100pt;
-    margin-right: 100pt;
-    line-height: 1.6; /* Improved line spacing for readability */
+    line-height: 1.6; 
+}
+
+/* HEADERS - Keeping the techy monospace look */
+h1, h2, h3, h4 {
     font-family: 'Fira Code', monospace;
+    color: #ffffff;
 }
 
-/* create smaller margins when on phone screens */
-@media (max-width: 700px) {
-    body {
-        margin-left: 20pt;
-        margin-right: 20pt;
-    }
+/* LAYOUT CONTAINER */
+/* This replaces the fixed margins on the body */
+.container {
+    max-width: 1100px;
+    margin: 0 auto; /* Centers the container */
+    padding: 0 20px; /* Adds breathing room on mobile */
 }
 
+/* HEADER & NAV */
 header {
     text-align: center;
-    padding: 20px;
-    padding-bottom: 5px;
+    padding: 40px 0 20px 0;
 }
+
+.tech-font {
+    font-family: 'Fira Code', monospace;
+    color: #00ff9d; /* A matrix-like green accent, or keep white */
+    text-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+}
+
 nav {
     display: flex;
     justify-content: center;
-    padding: 10px;
-    background: #333;
+    padding: 15px;
+    background: #252525;
+    border-radius: 8px;
+    margin-bottom: 40px;
 }
+
 nav a {
-    color: #f0f0f0; /* Lighter color for better readability */
+    color: #b0b0b0;
     text-decoration: none;
-    margin: 0 15px;
-    font-size: 1.1em; /* Larger font size for better readability */
-}   
-.portfolio {
-    padding-top: 20px;
-}
-.portfolio-item {
-    margin-bottom: 20px;
-    color:antiquewhite;
-}
-.portfolio-item h3 {
-    color: #f0f0f0;
-}
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #333;
-    color: #f0f0f0; /* Text color for footer */
-    font-size: large;
+    margin: 0 20px;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
+nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* ABOUT ME SECTION */
 .about-me {
-    font-size: 14pt;
-}
-
-.intro-section {
-    font-size: 18pt;
+    margin-bottom: 60px;
 }
 
 .about-me-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #2f2f2f; /* Darker background for less contrast */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 30px;
-}
-
-.text-section, .image-section {
-    text-align: left;
+    background-color: #252525; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 40px;
+    gap: 30px;
 }
 
 .text-section {
     flex: 3;
+    font-size: 1.1rem;
 }
 
 .image-section {
@@ -85,52 +84,141 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    min-width: 20px;
-    padding-top: 10px;
 }
 
 .bioinf-image {
     max-width: 100%;
     height: auto;
-    max-height: 280pt;
-    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
-@media (max-width: 1100px) {
-    .about-me-container {
-        flex-direction: column;
+/* PORTFOLIO GRID SYSTEM */
+.portfolio {
+    padding-bottom: 40px;
+}
+
+.portfolio h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default: 1 column */
+    gap: 40px;
+}
+
+/* On Desktop: 2 Columns */
+@media (min-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
     }
-    
-    .image-section {
-        margin-top: 20px;
-        width: 100%;
-    }
 }
 
-@media (max-width: 600px) {
-    .intro-section {
-        font-size: 16pt;
-    }
+.column-title {
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #00ff9d; /* Accent color for column headers */
+    font-size: 1.4rem;
 }
 
-a {
-    color:rgb(238, 136, 63); /* Green color when hovered over */
+.column-title i {
+    margin-right: 10px;
 }
 
-a:hover {
-color: #00FF00; /* Green color when hovered over */
+/* PORTFOLIO CARDS */
+.portfolio-item {
+    background-color: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-a:focus {
-color:yellowgreen; /* Blue color when focused */
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    border-color: #555;
 }
 
-.tech-highlight {
-    background-color: #604949;
-    padding: 2px 5px;
-    border-radius: 3px;
+.portfolio-item h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.tech-date {
+    color: #888;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.tech-list {
+    padding-left: 20px;
+}
+
+.tech-list li {
+    margin-bottom: 5px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    color: #888;
+}
+
+.tech-link {
+    color: #00ff9d;
+    text-decoration: none;
     font-weight: bold;
 }
 
+.tech-link:hover {
+    text-decoration: underline;
+}
 
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #00ff9d;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 768px) {
+    .about-me-container {
+        flex-direction: column-reverse; /* Put text on top of image on mobile? Or image on top? Standard is column. */
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .text-section, .image-section {
+        width: 100%;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
