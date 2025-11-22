@@ -58,48 +58,60 @@ footer {
 }
 
 .intro-section {
-    /* text size */
     font-size: 18pt;
 }
 
 .about-me-container {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    background-color: #2f2f2f; /* Darker background for less contrast */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
 }
 
 .text-section, .image-section {
     text-align: left;
-    justify-content: center; /* Centers horizontally */
-    align-items: center; /* Centers vertically */
-    
 }
 
-.text-section{
+.text-section {
     flex: 3;
 }
 
-.image-section{
-    display: flex;
+.image-section {
     flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
     min-width: 20px;
     padding-top: 10px;
 }
-@media (max-width: 1100px) {
-    .image-section {
-        display: none;
-    }   
-}
-
 
 .bioinf-image {
-
-    min-width: 20pt;
-    padding-top: 10px;
-    display: flex;
-    overflow: hidden; /* Prevents the image from overflowing */
+    max-width: 100%;
+    height: auto;
     max-height: 280pt;
+    object-fit: contain;
+}
 
+@media (max-width: 1100px) {
+    .about-me-container {
+        flex-direction: column;
+    }
+    
+    .image-section {
+        margin-top: 20px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-section {
+        font-size: 16pt;
+    }
 }
 
 a {
@@ -112,6 +124,13 @@ color: #00FF00; /* Green color when hovered over */
 
 a:focus {
 color:yellowgreen; /* Blue color when focused */
+}
+
+.tech-highlight {
+    background-color: #604949;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: bold;
 }
 
 

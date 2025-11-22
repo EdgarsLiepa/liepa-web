@@ -7,107 +7,107 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" type="text/css" href="style.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-
 
 <body>
 
 <header>
-    <h1>Edgars Liepa</h1>
+    <h1><span class="tech-font">&lt;Edgars Liepa /&gt;</span></h1>
 </header>
 
 <nav>
-    <a href="#about-me">Home</a>
-    <a href="#portfolio">CV</a>
-    <!-- <a href="#contact">Contact</a> -->
+    <a href="#about-me" class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="#portfolio" class="nav-link"><i class="fas fa-code"></i> CV</a>
+    <a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> Blog</a>
 </nav>
 
     <section id="about-me" class="about-me">
             
-
         <div class="about-me-container">
             
             <div class="text-section"> 
 
             <div class="intro-section">
                 <p>
-                    Hello! My name is <strong>Edgars Liepa</strong>, and I'm a software engineer and bioinformatician based in <em>Riga, Latvia</em>. With a passion for <em>computer science</em>. I've spent the past <em>8</em> years improving my skills in <em>software development</em>, leading me to work on a variety of projects in <em>realtime audio system development and bioinformatics data analysis</em>.
+                    <span class="tech-highlight">Hello, World!</span> I'm <strong>Edgars Liepa</strong>, a <span class="tech-highlight">software engineer</span> and <span class="tech-highlight">bioinformatician</span> based in <em>Riga, Latvia</em>. With a passion for <em>computer science</em>, I've spent the past <em>8</em> years honing my skills in <em>software development</em>, focusing on <em>realtime audio system development</em> and <em>bioinformatics data analysis</em>.
                 </p>
             </div>
-
-            
 
             </div>
 
             <div class="image-section">
-                <!-- Image goes here -->
-                <img src="bioinf.webp" alt="Image with futuristic computer with black and whit drawings" class="bioinf-image">
+                <picture>
+                    <source srcset="bioinf-large.webp" media="(min-width: 1200px)">
+                    <source srcset="bioinf-medium.webp" media="(min-width: 800px)">
+                    <img src="bioinf-small.webp" alt="Futuristic visualization of bioinformatics and software engineering concepts" class="bioinf-image" loading="lazy">
+                </picture>
             </div>
 
         </div>
 
         <div class="specialization-section">
             <p>
-                I specialize in <em>bioinformatcs</em>, and I'm particularly passionate about <em>machine learning</em>. My professional path has equipped me with a solid foundation in <em>computer science</em>, and I'm very fortunate to do my <em>Phd on antimicrobial resistance at Latvian Biomedical Research and Study Center</em>.
+                I specialize in <span class="tech-highlight">&lt;bioinformatics /&gt;</span>, with a particular focus on <span class="tech-highlight">&lt;machine_learning /&gt;</span>. My professional journey has built a solid foundation in <em>computer science</em>, and I'm currently pursuing my <em>PhD in antimicrobial resistance at Latvian Biomedical Research and Study Center</em>.
             </p>
         </div>
 
         <div class="interests-section">
-        <p>When I'm not <em>coding</em>, you can find me <em>involved in music and audio</em>, which helps me maintain a balanced and creative mindset. I'm always eager to connect with like-minded individuals and explore opportunities to collaborate on projects that challenge me and push the boundaries of what I know.</p>
-        <p>Whether you're looking for someone to <em>build software, record music, set up live audio for your event</em>, or just want to say hi, feel free to reach out at <a href="mailto:edgars.liepa@proton.me">edgarsliepa@proton.me</a> or connect with me on:
+        <p>When I'm not <span class="tech-highlight">&lt;coding /&gt;</span>, you can find me <em>immersed in music and audio production</em>, maintaining a balanced and creative mindset. I'm always eager to connect with like-minded individuals and explore opportunities to collaborate on projects that challenge me and push the boundaries of what I know.</p>
+        <p>Whether you're looking for someone to <span class="tech-highlight">&lt;build_software /&gt;</span>, <span class="tech-highlight">&lt;record_music /&gt;</span>, <span class="tech-highlight">&lt;setup_live_audio /&gt;</span>, or just want to say hi, feel free to reach out at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a> or connect with me on:
         </p>
 
-        <!-- add x social media icon -->
-        LinkedIn: <a href="https://www.linkedin.com/in/edgars-liepa/">linkedin.com/in/edgars-liepa/</a></p>
-        X: <a href="https://twitter.com/liepa_edgars">@liepa_edgars</a></p>
-
-        Github: <a href="https://github.com/EdgarsLiepa">github.com/EdgarsLiepa</a></p>
+        <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/edgars-liepa/" class="tech-link">linkedin.com/in/edgars-liepa/</a></p>
+        <p><i class="fab fa-twitter"></i> X: <a href="https://twitter.com/liepa_edgars" class="tech-link">@liepa_edgars</a></p>
+        <p><i class="fab fa-github"></i> Github: <a href="https://github.com/EdgarsLiepa" class="tech-link">github.com/EdgarsLiepa</a></p>
         
         </div>
 
         <div class="portfolio" id="portfolio">
 
-        <h2>Work Experience</h2>
+        <h2 class="tech-font">&lt;Work_Experience /&gt;</h2>
 
         <div class="portfolio-item">
             <h3>Latvian Biomedical Research and Study Centre</h3>
-            <p>2022-Current</p>
-            <p><strong><em>Research assistant, bioinformatician, Phd student.</em></strong></p> 
-            <p>My responsibilities involve developing and maintaining bioinformatics pipelines for data analysis on High Performance Computing systems</p> 
-            
-            <p>I contribute to the development of a monitoring system for antimicrobial resistance prediction.</p>
-
-            <p> Next generation sequencing data analysis for metagenomes, 16s rRNA  and bacterial isolates.</p>
-
+            <p class="tech-date">2022-Current</p>
+            <p><strong><em>Research assistant, bioinformatician, PhD student</em></strong></p> 
+            <ul class="tech-list">
+                <li>Developing and maintaining bioinformatics pipelines for data analysis on High Performance Computing systems</li>
+                <li>Contributing to the development of a monitoring system for antimicrobial resistance prediction</li>
+                <li>Next generation sequencing data analysis for metagenomes, 16s rRNA and bacterial isolates</li>
+            </ul>
         </div>
         <div class="portfolio-item">
-            <h3>University of Latvia Institute of Mathematics and Computer Science </h3>
-            2017-2022
-            <p><strong><em>Software Engineer.</em></strong></p>
-            
-            <p>My responsibilities involved automated testing solution development for audio and network protocol testing. I developed software modules and TCP/UDP protocols in C/C++ for realtime radio studio system R&D.</p>
+            <h3>High Performance Computing Center Riga Technical University</h3>
+            <p class="tech-date">2024-Current</p>
+            <p><strong><em>Internship - Bioinformatics Engineer</em></strong></p> 
+            <p>Enhancing bioinformatics software performance on high-performance computing clusters</p> 
         </div>
         <div class="portfolio-item">
-            <h3>Stage technician</h3>
-            <p>I have participated in setting up stages and backline audio systems for concerts, performances, music festival "Progausis 2023" and award wining theatre play "Malleus Maleficarum. Jaunais līgums".</p>
+            <h3>University of Latvia Institute of Mathematics and Computer Science</h3>
+            <p class="tech-date">2017-2022</p>
+            <p><strong><em>Software Engineer</em></strong></p>
+            <ul class="tech-list">
+                <li>Automated testing solution development for audio and network protocol testing</li>
+                <li>Software module and TCP/UDP protocol development in C/C++ for realtime radio studio system R&D</li>
+            </ul>
         </div>
         <div class="portfolio-item">
-            <h3>Musician at home</h3>
-            <p>I play guitar, synths and some percussions. I work with Reaper and Ableton Live for music recording and production</p>
+            <h3>Stage Technician</h3>
+            <p>Setting up stages and backline audio systems for concerts, performances, music festival "Progausis 2023" and award-winning theatre play "Malleus Maleficarum. Jaunais līgums"</p>
         </div>
-        <!-- Add more projects as needed -->
+        <div class="portfolio-item">
+            <h3>Musician at Home</h3>
+            <p>Playing guitar, synths, and percussion. Working with Reaper and Ableton Live for music recording and production</p>
+        </div>
         </div>
 
     </section>
 
-
 <footer>
-    <p>Contact me at <a href="mailto:edgars.liepa@proton.me">edgarsliepa@proton.me</a></p>
+    <p>Contact me at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a></p>
 </footer>
 
 </body>
 </html>
-
