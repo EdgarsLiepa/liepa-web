@@ -52,17 +52,19 @@
         nav {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             padding: 15px;
             background: #252525;
             border-radius: 8px;
             margin-bottom: 40px;
+            gap: 10px 0;
         }
 
         nav a {
             color: #b0b0b0;
             text-decoration: none;
             margin: 0 20px;
-            font-size: 1.1em;
+            font-size: 1.05em;
             font-weight: 600;
             transition: color 0.3s ease;
         }
@@ -104,7 +106,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: crosshair; /* Indicates interactivity */
+            cursor: crosshair;
         }
 
         /* Canvas Styling */
@@ -114,7 +116,7 @@
             height: 100%;
         }
 
-        /* PORTFOLIO GRID SYSTEM */
+        /* PORTFOLIO & CV SECTIONS */
         .portfolio {
             padding-bottom: 40px;
         }
@@ -189,7 +191,25 @@
         }
 
         .tech-list li {
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+        }
+
+        /* SKILL TAGS */
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background-color: #1a1a1a;
+            border: 1px solid #3d3d3d;
+            color: #00ff9d;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
         }
 
         /* FOOTER */
@@ -250,8 +270,11 @@
 
         <nav>
             <a href="#about-me" class="nav-link"><i class="fas fa-home"></i> Home</a>
-            <a href="#portfolio" class="nav-link"><i class="fas fa-code"></i> CV</a>
-           <!--  <a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> Blog</a> -->
+            <a href="#portfolio" class="nav-link"><i class="fas fa-briefcase"></i> Experience</a>
+            <a href="#publications" class="nav-link"><i class="fas fa-book-open"></i> Publications</a>
+            <a href="#education" class="nav-link"><i class="fas fa-graduation-cap"></i> Education & Skills</a>
+            <a href="#research" class="nav-link"><i class="fas fa-flask"></i> Research</a>
+            <!-- <a href="blog.html" class="nav-link"><i class="fas fa-blog"></i> Blog</a> -->
         </nav>
 
         <section id="about-me" class="about-me">
@@ -259,11 +282,15 @@
                 <div class="text-section"> 
                     <h2>About Me</h2>
                     <p>
-                        I am a PhD student in Bioinformatics at University Of Latvia and a Software Engineer with a professional background in Audio Engineering. 
+                        I am a PhD student in Biology (Bioinformatics) at the University of Latvia, a Research Assistant at the Latvian National Institute of Research and Innovation, and a Senior System Administrator at the RTU High-Performance Computing Center.
                     </p>
                     <p>
-                        My work bridges the gap between high-performance computing in biology software engineering and digital signal processing.
+                        My work bridges high-performance computing, large-scale genomic data analysis, software engineering, and digital signal processing, complemented by a background in audio engineering.
                     </p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/edgars-liepa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/EdgarsLiepa" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
                 </div>
                 <!-- VISUALIZATION SECTION -->
                 <div class="image-section" id="canvas-wrapper">
@@ -272,66 +299,240 @@
             </div>
         </section>
 
+        <!-- EXPERIENCE & PORTFOLIO -->
         <section id="portfolio" class="portfolio">
             <h2>Experience & Portfolio</h2>
 
-            <!-- The Grid Wrapper -->
             <div class="portfolio-grid">
 
-                <!-- Column 1 -->
+                <!-- Column 1: Bioinformatics & Software -->
                 <div class="portfolio-column">
                     <h3 class="column-title"><i class="fas fa-dna"></i> Bioinformatics & Software</h3>
                     
                     <div class="portfolio-item">
-                        <h3>High-Performance Computing Center RTU</h3>
-                        <p class="tech-date">2024-Current</p>
-                        <p><strong><em>Internship - Bioinformatics Engineer</em></strong></p> 
-                        <p>Enhancing bioinformatics software performance on high-performance computing clusters.</p> 
+                        <h3>National Institute of Research and Innovation</h3>
+                        <p class="tech-date">2022 – Current | Full-time</p>
+                        <p><strong><em>Research Assistant</em></strong></p>
+                        <p>Bioinformatician, genomics data analyst, and researcher. Performing 16S rRNA, genome, metagenome, and meta-transcriptome sequencing data assembly and analysis.</p>
                     </div>
 
                     <div class="portfolio-item">
-                        <h3>University of Latvia (IMCS)</h3>
-                        <p class="tech-date">2017-2022</p>
-                        <p><strong><em>Software Engineer</em></strong></p>
+                        <h3>RTU High-Performance Computing Center</h3>
+                        <p class="tech-date">2024 – Current | Part-time</p>
+                        <p><strong><em>Senior System Administrator</em></strong></p> 
+                        <p>Bioinformatics software and hardware testing for large-scale genomic data processing and AI systems on high-performance computing clusters.</p> 
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>University of Latvia (IMCS UL)</h3>
+                        <p class="tech-date">2017 – 2022 | Part-time</p>
+                        <p><strong><em>Programming Technician / Software Engineer</em></strong></p>
                         <ul class="tech-list">
-                            <li>Automated testing solution development for audio and network protocol testing.</li>
-                            <li>Software module and TCP/UDP protocol development in C/C++ for realtime radio studio system R&D.</li>
+                            <li>Automated testing solution development for real-time audio and network protocol testing.</li>
+                            <li>Software module and TCP/UDP protocol development in C/C++ for real-time radio studio system R&D.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Column 2 -->
+                <!-- Column 2: Audio Engineering -->
                 <div class="portfolio-column">
                     <h3 class="column-title"><i class="fas fa-music"></i> Audio Engineering</h3>
                     
+                    <div class="portfolio-item">
+                        <h3>Musician & Producer</h3>
+                        <p class="tech-date">Creative Projects</p>
+                        <p>Playing guitar, synths, and percussion. Working with Reaper and Ableton Live for music recording and production.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Drümi</h3>
+                        <p class="tech-date">Band Member | <a href="https://www.drumi.lv/" target="_blank" rel="noopener noreferrer" class="tech-link">drumi.lv</a></p>
+                        <p>Guitarist in the band <strong>Drümi</strong>.</p>
+                    </div>
+
                     <div class="portfolio-item">
                         <h3>Stage Technician</h3>
                         <p class="tech-date">Freelance / Contract</p>
                         <p>Setting up stages and backline audio systems for concerts and performances.</p>
                         <p>Projects include music festival "Progausis 2023" and award-winning theatre play "Malleus Maleficarum. Jaunais līgums".</p>
                     </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION & SKILLS -->
+        <section id="education" class="portfolio">
+            <h2>Education & Skills</h2>
+
+            <div class="portfolio-grid">
+                <!-- Education Column -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-graduation-cap"></i> Education</h3>
 
                     <div class="portfolio-item">
-                        <h3>Musician & Producer</h3>
-                        <p class="tech-date">Creative Projects</p>
-                        <p>Playing guitar, synths, and percussion. Working with Reaper and Ableton Live for music recording and production.</p>
+                        <h3>PhD candidate in Biology</h3>
+                        <p class="tech-date">2022 – Current | University of Latvia</p>
+                        <p>Studying molecular biology and bioinformatics, researching antibiotic resistance gene prevalence in Latvia and bioinformatics tools used in resistance gene discovery.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>MSc in Computer Science</h3>
+                        <p class="tech-date">2020 – 2022 | University of Latvia</p>
+                        <p>Focus on cryptography, machine learning and data mining, statistics, and bioinformatics.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>BSc in Computer Science</h3>
+                        <p class="tech-date">2016 – 2020 | University of Latvia</p>
+                        <p>Focus on software engineering, digital signal processing, and computer science.</p>
                     </div>
                 </div>
 
-            </div> <!-- End .portfolio-grid -->
+                <!-- Skills Column -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-terminal"></i> Technical Skills</h3>
+
+                    <div class="portfolio-item">
+                        <h3>Bioinformatics</h3>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Nextflow</span>
+                            <span class="skill-tag">Metagenome Assembly</span>
+                            <span class="skill-tag">Functional Annotation</span>
+                            <span class="skill-tag">Structure Modelling</span>
+                            <span class="skill-tag">Phylogenetics</span>
+                            <span class="skill-tag">Scientific Data Management</span>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Programming & Systems</h3>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C / C++</span>
+                            <span class="skill-tag">Bash</span>
+                            <span class="skill-tag">R</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">HPC</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Virtualization</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GCC / CMake</span>
+                            <span class="skill-tag">HTML / CSS / REST</span>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Languages</h3>
+                        <p>Latvian (Native) &bull; English (Fluent)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLICATIONS -->
+        <section id="publications" class="portfolio">
+            <h2>Publications</h2>
+            <p style="text-align: center; margin-top: -25px; margin-bottom: 35px;">
+                Synced from <a href="https://orcid.org/0009-0003-6872-2819" target="_blank" rel="noopener noreferrer" class="tech-link">ORCID (0009-0003-6872-2819)</a>
+            </p>
+
+                        <div id="publications-list" class="portfolio-grid">
+                <!-- Static fallback (replaced dynamically by publications.json when hosted) -->
+                <div class="portfolio-item">
+                    <h3>Applicability of Non-Invasively Collected Eurasian Goshawk (Astur gentilis) Moulted Feathers for Whole Genome Sequencing Analysis</h3>
+                    <p class="tech-date">2026-02-04 | Genes</p>
+                    <p style="color: #b0b0b0; font-size: 0.95rem;">Ineta Kalnina, Ance Roga, Dita Gudra, et al.</p>
+                    <p><a href="https://doi.org/10.3390/genes17020193" target="_blank" rel="noopener noreferrer" class="tech-link">DOI: 10.3390/genes17020193</a></p>
+                </div>
+
+                <div class="portfolio-item">
+                    <h3>Urban Wastewater Metagenomics Reveals the Antibiotic Resistance Gene Distribution Across Latvian Municipalities</h3>
+                    <p class="tech-date">2026-01-09 | Microorganisms</p>
+                    <p style="color: #b0b0b0; font-size: 0.95rem;"><strong>Edgars Liepa</strong>, Maija Ustinova, Dita Gudra, et al.</p>
+                    <p><a href="https://doi.org/10.3390/microorganisms14010145" target="_blank" rel="noopener noreferrer" class="tech-link">DOI: 10.3390/microorganisms14010145</a></p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SCIENTIFIC PROJECTS & CONFERENCES -->
+        <section id="research" class="portfolio">
+            <h2>Research & Conferences</h2>
+
+            <div class="portfolio-grid">
+                <!-- Scientific Projects -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-flask"></i> Scientific Projects</h3>
+
+                    <div class="portfolio-item">
+                        <h3>VPP-EM-BIOMEDICINE-2022/1-0001</h3>
+                        <p class="tech-date">2023 – 2025 | Bioinformatician</p>
+                        <p>Monitoring resistance platform development within the framework of the National Research Program.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>HBc Virus-Like Particle-Based Platform</h3>
+                        <p class="tech-date">2022 – 2024 | Bioinformatician</p>
+                        <p>Development of a recombinant vaccine prototype against SARS-CoV-2.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>1.1.1.2/VIAA/2/18/287</h3>
+                        <p class="tech-date">2022 | ML Engineer</p>
+                        <p>Identification of clinical subgroups of Type 2 diabetes mellitus and application of pharmacogenetics in personalized antidiabetic therapy.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Genetic Characterisation of the Northern Goshawk</h3>
+                        <p class="tech-date">2020 – 2021 | Bioinformatician</p>
+                        <p>Initiation of wild population genomic studies.</p>
+                    </div>
+                </div>
+
+                <!-- Conferences -->
+                <div class="portfolio-column">
+                    <h3 class="column-title"><i class="fas fa-microphone-alt"></i> Scientific Conferences</h3>
+
+                    <div class="portfolio-item">
+                        <h3>EMBO Young Scientists' Forum</h3>
+                        <p class="tech-date">2025 | Oral Presentation</p>
+                        <p><em>"Accelerating Genomic Variant Calling with GPU-as-a-Service"</em></p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>ESCMID Global</h3>
+                        <p class="tech-date">2024 | ePoster Presentation</p>
+                        <p><em>"From patients to hospital wastewater: tracing antimicrobial resistance in a health-care setting"</em></p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>EMBL Bio and AI Symposium</h3>
+                        <p class="tech-date">2024 | Poster Presentation</p>
+                        <p><em>"Comparing Machine Learning Models in Antibiotic Resistance Detection: A Wastewater Metagenomics Study from Latvia"</em></p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>PMNET Forum</h3>
+                        <p class="tech-date">2023 | Oral Presentation</p>
+                        <p>Oral presentation on doctoral research during the MikroTik bioinformatics scholarship session.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <footer>
-            <p>Contact me at <a href="mailto:edgars.liepa@proton.me" class="tech-link">edgarsliepa@proton.me</a></p>
+            <p>Contact me at <a href="mailto:edgarsliepa@proton.me" class="tech-link">edgarsliepa@proton.me</a></p>
             <div class="social-links">
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/edgars-liepa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/EdgarsLiepa" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
             </div>
         </footer>
 
     </div> <!-- End .container -->
 
-    <!-- FIXED INTERACTIVE GRAPH SCRIPT -->
+    <!-- INTERACTIVE GRAPH SCRIPT -->
     <script>
         const canvas = document.getElementById('bioNetworkCanvas');
         const ctx = canvas.getContext('2d');
@@ -346,8 +547,8 @@
             mouseDistance: 120,
             colorNode: '#00ff9d',
             colorLine: 'rgba(0, 255, 157, 0.2)',
-            returnSpeed: 0.05,  // Strength of pull back to origin
-            friction: 0.90      // Friction to stop movement (lower = stops faster)
+            returnSpeed: 0.05,
+            friction: 0.90
         };
 
         const mouse = { x: null, y: null };
@@ -385,25 +586,20 @@
             }
 
             update() {
-                // 1. Physics: Calculate distance from home (Spring effect)
                 const dxHome = this.originX - this.x;
                 const dyHome = this.originY - this.y;
                 
-                // Pull towards home
                 this.vx += dxHome * config.returnSpeed;
                 this.vy += dyHome * config.returnSpeed;
 
-                // 2. Physics: Mouse Interaction (Repulsion)
                 if (mouse.x != null) {
                     const dxMouse = this.x - mouse.x;
                     const dyMouse = this.y - mouse.y;
-                    const distanceMouse = Math.sqrt(dxMouse*dxMouse + dyMouse*dyMouse);
+                    const distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
 
                     if (distanceMouse < config.mouseDistance) {
                         const force = (config.mouseDistance - distanceMouse) / config.mouseDistance;
                         const angle = Math.atan2(dyMouse, dxMouse);
-                        
-                        // Push away stronger when closer
                         const pushStrength = force * 2; 
                         
                         this.vx += Math.cos(angle) * pushStrength;
@@ -411,11 +607,9 @@
                     }
                 }
 
-                // 3. Apply Velocity
                 this.x += this.vx;
                 this.y += this.vy;
 
-                // 4. Apply Friction (This ensures they stop!)
                 this.vx *= config.friction;
                 this.vy *= config.friction;
             }
@@ -430,7 +624,6 @@
 
         function initParticles() {
             particles = [];
-            // Distribute particles randomly within the canvas
             const count = width < 600 ? 30 : config.particleCount;
             
             for (let i = 0; i < count; i++) {
@@ -447,15 +640,13 @@
                 particles[i].update();
                 particles[i].draw();
 
-                // Draw connections
                 for (let j = i; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx*dx + dy*dy);
+                    const distance = Math.sqrt(dx * dx + dy * dy);
 
                     if (distance < config.connectionDistance) {
                         ctx.beginPath();
-                        // Opacity based on distance
                         const opacity = 1 - (distance / config.connectionDistance);
                         ctx.strokeStyle = `rgba(0, 255, 157, ${opacity * 0.4})`; 
                         ctx.lineWidth = 1;
@@ -468,10 +659,47 @@
             requestAnimationFrame(animate);
         }
 
-        // Start
         resize();
         animate();
-
     </script>
+
+    <!-- PUBLICATIONS SCRIPT -->
+
+    <script>
+    async function loadPublications() {
+        const container = document.getElementById('publications-list');
+        if (!container) return;
+
+        try {
+            const res = await fetch('publications.json', { cache: 'no-cache' });
+            if (!res.ok) return;
+            const articles = await res.json();
+            if (!Array.isArray(articles) || articles.length === 0) return;
+
+            container.innerHTML = articles.map(pub => {
+                const meta = [pub.date, pub.journal].filter(Boolean).join(' | ');
+                const authorsHtml = pub.authors
+                    ? `<p style="color: #b0b0b0; font-size: 0.95rem;">${pub.authors.replace(/Edgars Liepa/g, '<strong>Edgars Liepa</strong>')}</p>`
+                    : '';
+                const linkHtml = pub.url
+                    ? `<p><a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="tech-link">${pub.doi ? 'DOI: ' + pub.doi : 'View Article'}</a></p>`
+                    : '';
+                return `
+                    <div class="portfolio-item">
+                        <h3>${pub.title}</h3>
+                        ${meta ? `<p class="tech-date">${meta}</p>` : ''}
+                        ${authorsHtml}
+                        ${linkHtml}
+                    </div>
+                `;
+            }).join('');
+        } catch (e) {
+            // Keep static fallback HTML if fetch fails
+        }
+    }
+
+    loadPublications();
+    </script>
+
 </body>
 </html>

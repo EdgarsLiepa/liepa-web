@@ -5,13 +5,14 @@ import urllib.request
 from urllib.error import URLError, HTTPError
 
 ORCID_ID = "0009-0003-6872-2819"
-API_URL = f"https://pub.orcid.org/v3.0/{ORCID_ID}/works"
+BASE_URL = f"https://pub.orcid.org/v3.0/{ORCID_ID}"
 OUTPUT_FILE = "publications.json"
+MAX_AUTHORS = 3
 
 
-def fetch_orcid_works():
+def fetch_json(url):
     req = urllib.request.Request(
-        API_URL,
+        url,
         headers={
             "Accept": "application/json",
             "User-Agent": "EdgarsLiepaPortfolioSync/1.0"
@@ -38,6 +39,28 @@ def extract_doi(ext_ids):
     return None
 
 
+def fetch_short_authors(put_code):
+    if not put_code:
+        return ""
+    try:
+        work_detail = fetch_json(f"{BASE_URL}/work/{put_code}")
+    except (URLError, HTTPError, TimeoutError):
+        return ""
+
+    contributors = (work_detail.get("contributors") or {}).get("contributor") or []
+    names = []
+    for c in contributors:
+        name = ((c.get("credit-name") or {}).get("value") or "").strip()
+        if name:
+            names.append(name)
+
+    if not names:
+        return ""
+    if len(names) <= MAX_AUTHORS:
+        return ", ".join(names)
+    return ", ".join(names[:MAX_AUTHORS]) + ", et al."
+
+
 def parse_articles(data):
     articles = []
     for group in data.get("group", []):
@@ -57,6 +80,7 @@ def parse_articles(data):
         journal = (summary.get("journal-title") or {}).get("value", "").strip()
         date = format_date(summary.get("publication-date"))
         doi = extract_doi((summary.get("external-ids") or {}).get("external-id"))
+        authors = fetch_short_authors(summary.get("put-code"))
 
         url = (summary.get("url") or {}).get("value", "").strip()
         if doi:
@@ -64,6 +88,7 @@ def parse_articles(data):
 
         articles.append({
             "title": title,
+            "authors": authors,
             "journal": journal,
             "date": date,
             "doi": doi or "",
@@ -77,7 +102,7 @@ def parse_articles(data):
 
 def main():
     try:
-        raw_data = fetch_orcid_works()
+        raw_data = fetch_json(f"{BASE_URL}/works")
     except (URLError, HTTPError, TimeoutError) as e:
         print(f"ORCID unreachable ({e}). Keeping existing {OUTPUT_FILE}.")
         sys.exit(0)
